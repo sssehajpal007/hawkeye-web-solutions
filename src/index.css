@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #05060b;
+    --bg-secondary: #0a0c16;
+    --bg-surface: #0d101d;
+    --bg-elevated: rgba(13, 16, 29, 0.68);
+    --accent-blue: #3b82f6;
+    --accent-cyan: #22d3ee;
+    --accent-violet: #8b5cf6;
+    --border-subtle: rgba(255, 255, 255, 0.085);
+    --border-highlight: rgba(56, 189, 248, 0.34);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: #f8fafc;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: #e2e8f0;
+    font-family: var(--font-body);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Realistic translucent glass surfaces with specular edge reflection */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 24, 38, 0.68) 0%,
+    rgba(10, 12, 20, 0.58) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.095);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
+    0 24px 60px -28px rgba(0, 0, 0, 0.9);
+}
+
+.glass-chip {
+  background: linear-gradient(
+    135deg,
+    rgba(18, 22, 36, 0.84) 0%,
+    rgba(10, 12, 22, 0.74) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 18px 40px -18px rgba(0, 0, 0, 0.92),
+    0 0 24px -10px rgba(56, 189, 248, 0.25);
+}
+
+/* Studio ambient background canvas */
+.studio-canvas {
+  background-color: #05060b;
+  background-image:
+    radial-gradient(60% 45% at 18% 8%, rgba(37, 99, 235, 0.11), transparent 70%),
+    radial-gradient(50% 40% at 82% 18%, rgba(139, 92, 246, 0.1), transparent 70%),
+    radial-gradient(55% 45% at 50% 52%, rgba(14, 165, 233, 0.06), transparent 72%),
+    radial-gradient(60% 40% at 22% 84%, rgba(124, 58, 237, 0.08), transparent 70%);
+}
+
+/* Tactile button styles */
+.hawkeye-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 52%, #7c3aed 100%);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: #ffffff;
+  font-weight: 600;
+  border: 1px solid rgba(186, 230, 253, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 12px 34px -8px rgba(37, 99, 235, 0.65);
+  transition:
+    transform 160ms var(--ease-out),
+    background-position 400ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    filter 220ms var(--ease-out);
+}
+
+.hawkeye-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.hawkeye-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(12, 20, 44, 0.58);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f1f5f9;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition:
+    transform 160ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+
+.hawkeye-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hawkeye-btn-primary:hover {
+    background-position: 100% 50%;
+    filter: brightness(1.07);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.36),
+      0 16px 40px -6px rgba(34, 211, 238, 0.45),
+      0 0 24px -6px rgba(139, 92, 246, 0.45);
+  }
+
+  .hawkeye-btn-secondary:hover {
+    background: rgba(20, 32, 64, 0.78);
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+}
+
+/* Ambient kinetic motion */
+@keyframes meshDrift {
+  0% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes signalPulse {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes borderBeamSweep {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+.border-beam-sync {
+  offset-path: rect(0 auto auto 0 round 135px);
+  offset-distance: 0%;
+  animation: borderBeamSweep 8s linear 0s infinite;
+  will-change: offset-distance;
+}
+
+.animate-mesh-slow {
+  animation: meshDrift 18s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatGentle 6.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatGentle 7.8s ease-in-out infinite;
+  animation-delay: -2.4s;
+}
+
+.animate-spin-very-slow {
+  animation: spinSlow 46s linear infinite;
+}
+
+.animate-signal-flow {
+  stroke-dasharray: 12 12;
+  animation: signalPulse 6s linear infinite;
+}
+
+/* Fine technical background grid */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.tech-dots-bg {
+  background-image: radial-gradient(
+    rgba(125, 211, 252, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-mesh-slow,
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-spin-very-slow,
+  .animate-signal-flow,
+  .border-beam-sync {
+    animation: none !important;
+  }
+}

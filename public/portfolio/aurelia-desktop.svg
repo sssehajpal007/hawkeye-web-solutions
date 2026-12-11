@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#070B14"/>
+  <rect width="1200" height="750" fill="url(#hospGlow)"/>
+  <!-- Header -->
+  <rect x="64" y="34" width="1072" height="58" rx="16" fill="#0D1528" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="96" y="55" width="142" height="16" rx="4" fill="#F8FAFC"/>
+  <rect x="460" y="59" width="52" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="540" y="59" width="60" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="628" y="59" width="52" height="8" rx="4" fill="#94A3B8"/>
+  <rect x="996" y="47" width="116" height="32" rx="8" fill="#38BDF8"/>
+  <rect x="1020" y="59" width="68" height="8" rx="4" fill="#04101F"/>
+
+  <!-- Centered Editorial Hero -->
+  <rect x="480" y="138" width="240" height="24" rx="12" fill="#38BDF8" fill-opacity="0.15" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <rect x="524" y="146" width="152" height="8" rx="4" fill="#BAE6FD"/>
+  <rect x="260" y="182" width="680" height="40" rx="10" fill="#F8FAFC"/>
+  <rect x="360" y="234" width="480" height="40" rx="10" fill="#CBD5E1"/>
+
+  <!-- Booking Bar -->
+  <rect x="160" y="302" width="880" height="76" rx="20" fill="#0F1A32" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <rect x="192" y="322" width="160" height="10" rx="5" fill="#7DD3FC"/>
+  <rect x="192" y="344" width="130" height="12" rx="6" fill="#F8FAFC"/>
+  <line x1="384" y1="318" x2="384" y2="362" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="416" y="322" width="160" height="10" rx="5" fill="#7DD3FC"/>
+  <rect x="416" y="344" width="110" height="12" rx="6" fill="#F8FAFC"/>
+  <line x1="608" y1="318" x2="608" y2="362" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="640" y="322" width="160" height="10" rx="5" fill="#7DD3FC"/>
+  <rect x="640" y="344" width="90" height="12" rx="6" fill="#F8FAFC"/>
+  <rect x="854" y="317" width="162" height="46" rx="12" fill="url(#hospAccent)"/>
+  <rect x="890" y="336" width="90" height="8" rx="4" fill="#FFFFFF"/>
+
+  <!-- Suite Preview Cards -->
+  <rect x="64" y="424" width="520" height="274" rx="24" fill="#0E172C" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="84" y="444" width="480" height="156" rx="16" fill="url(#suiteCard1)"/>
+  <circle cx="324" cy="522" r="56" fill="#38BDF8" fill-opacity="0.18" stroke="#7DD3FC" stroke-opacity="0.4"/>
+  <rect x="92" y="620" width="220" height="16" rx="6" fill="#F8FAFC"/>
+  <rect x="92" y="648" width="320" height="10" rx="5" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="466" y="624" width="94" height="32" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.35"/>
+
+  <rect x="616" y="424" width="520" height="274" rx="24" fill="#0E172C" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="636" y="444" width="480" height="156" rx="16" fill="url(#suiteCard2)"/>
+  <path d="M720 568C770 500 840 484 910 524C970 558 1030 536 1060 492" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+  <rect x="644" y="620" width="240" height="16" rx="6" fill="#F8FAFC"/>
+  <rect x="644" y="648" width="300" height="10" rx="5" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="1018" y="624" width="94" height="32" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.35"/>
+
+  <defs>
+    <radialGradient id="hospGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 180) rotate(90) scale(520 740)">
+      <stop stop-color="#0EA5E9" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hospAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0284C7"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="suiteCard1" x1="84" y1="444" x2="564" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F294A"/>
+      <stop offset="1" stop-color="#09152B"/>
+    </linearGradient>
+    <linearGradient id="suiteCard2" x1="636" y1="444" x2="1116" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C2440"/>
+      <stop offset="1" stop-color="#0A1429"/>
+    </linearGradient>
+  </defs>
+</svg>

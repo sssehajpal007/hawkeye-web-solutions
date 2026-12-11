@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#050A16"/>
+  <rect width="1200" height="750" fill="url(#pfGlow)"/>
+  <!-- Nav -->
+  <rect x="64" y="34" width="1072" height="58" rx="16" fill="#0D162B" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="96" y="54" width="136" height="16" rx="4" fill="#F8FAFC"/>
+  <rect x="456" y="58" width="54" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="536" y="58" width="60" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="624" y="58" width="52" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="976" y="47" width="136" height="32" rx="10" fill="url(#pfAccent)"/>
+
+  <!-- Left Column -->
+  <rect x="64" y="148" width="210" height="26" rx="13" fill="#0EA5E9" fill-opacity="0.18" stroke="#38BDF8" stroke-opacity="0.38"/>
+  <rect x="64" y="198" width="490" height="34" rx="8" fill="#F8FAFC"/>
+  <rect x="64" y="244" width="410" height="34" rx="8" fill="#CBD5E1"/>
+  <rect x="64" y="302" width="450" height="12" rx="6" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="64" y="326" width="380" height="12" rx="6" fill="#94A3B8" fill-opacity="0.55"/>
+  <rect x="64" y="372" width="188" height="46" rx="12" fill="url(#pfAccent)"/>
+
+  <!-- Appointment & WhatsApp Integration Card -->
+  <rect x="616" y="140" width="520" height="348" rx="24" fill="#0D172E" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.28"/>
+  <rect x="652" y="176" width="190" height="14" rx="7" fill="#F8FAFC"/>
+  <rect x="652" y="202" width="280" height="10" rx="5" fill="#94A3B8" fill-opacity="0.65"/>
+  <!-- Date pills -->
+  <rect x="652" y="242" width="98" height="68" rx="14" fill="#172546"/>
+  <rect x="766" y="242" width="98" height="68" rx="14" fill="url(#pfAccent)"/>
+  <rect x="880" y="242" width="98" height="68" rx="14" fill="#172546"/>
+  <rect x="994" y="242" width="106" height="68" rx="14" fill="#172546"/>
+  <!-- Slots -->
+  <rect x="652" y="334" width="214" height="44" rx="12" fill="#111D38" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <rect x="886" y="334" width="214" height="44" rx="12" fill="#111D38" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="652" y="402" width="448" height="48" rx="14" fill="#10B981" fill-opacity="0.24" stroke="#34D399" stroke-opacity="0.45"/>
+  <circle cx="688" cy="426" r="10" fill="#34D399"/>
+  <rect x="714" y="421" width="190" height="10" rx="5" fill="#ECFDF5"/>
+
+  <!-- Service Grid Preview -->
+  <rect x="64" y="534" width="336" height="156" rx="20" fill="#0D172E" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="94" y="566" width="36" height="36" rx="10" fill="#2563EB" fill-opacity="0.3"/>
+  <rect x="94" y="618" width="180" height="14" rx="5" fill="#F8FAFC"/>
+  <rect x="94" y="644" width="240" height="10" rx="5" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <rect x="432" y="534" width="336" height="156" rx="20" fill="#0D172E" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="462" y="566" width="36" height="36" rx="10" fill="#06B6D4" fill-opacity="0.3"/>
+  <rect x="462" y="618" width="196" height="14" rx="5" fill="#F8FAFC"/>
+  <rect x="462" y="644" width="230" height="10" rx="5" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <rect x="800" y="534" width="336" height="156" rx="20" fill="#0D172E" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="830" y="566" width="36" height="36" rx="10" fill="#38BDF8" fill-opacity="0.3"/>
+  <rect x="830" y="618" width="170" height="14" rx="5" fill="#F8FAFC"/>
+  <rect x="830" y="644" width="244" height="10" rx="5" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <defs>
+    <radialGradient id="pfGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(900 220) rotate(130) scale(560)">
+      <stop stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#050A16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pfAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+</svg>

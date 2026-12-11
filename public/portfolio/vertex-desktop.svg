@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#060B18"/>
+  <rect width="1200" height="750" fill="url(#bgGlow)"/>
+  <!-- Subtle grid -->
+  <g opacity="0.12" stroke="#38BDF8" stroke-width="1">
+    <path d="M0 120H1200M0 240H1200M0 360H1200M0 480H1200M0 600H1200"/>
+    <path d="M200 0V750M400 0V750M600 0V750M800 0V750M1000 0V750"/>
+  </g>
+  <!-- Top Nav -->
+  <rect x="64" y="34" width="1072" height="58" rx="16" fill="#0D172E" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <circle cx="102" cy="63" r="10" fill="url(#accent)"/>
+  <rect x="124" y="56" width="110" height="14" rx="7" fill="#E2E8F0"/>
+  <rect x="440" y="58" width="54" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="520" y="58" width="64" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="610" y="58" width="54" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="690" y="58" width="60" height="10" rx="5" fill="#94A3B8"/>
+  <rect x="986" y="47" width="126" height="32" rx="16" fill="url(#accent)"/>
+  <rect x="1014" y="59" width="70" height="8" rx="4" fill="#FFFFFF"/>
+
+  <!-- Hero Copy Left -->
+  <rect x="64" y="156" width="196" height="28" rx="14" fill="#0EA5E9" fill-opacity="0.18" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <rect x="82" y="166" width="160" height="8" rx="4" fill="#7DD3FC"/>
+  <rect x="64" y="206" width="460" height="34" rx="10" fill="#F8FAFC"/>
+  <rect x="64" y="252" width="380" height="34" rx="10" fill="#CBD5E1"/>
+  <rect x="64" y="310" width="430" height="12" rx="6" fill="#94A3B8" fill-opacity="0.75"/>
+  <rect x="64" y="334" width="360" height="12" rx="6" fill="#94A3B8" fill-opacity="0.6"/>
+  <rect x="64" y="378" width="164" height="44" rx="12" fill="url(#accent)"/>
+  <rect x="96" y="396" width="100" height="8" rx="4" fill="#FFFFFF"/>
+  <rect x="244" y="378" width="152" height="44" rx="12" fill="#0F172A" stroke="#FFFFFF" stroke-opacity="0.18"/>
+  <rect x="276" y="396" width="88" height="8" rx="4" fill="#CBD5E1"/>
+
+  <!-- AI Interface Panel Right -->
+  <rect x="600" y="140" width="536" height="360" rx="24" fill="#0B1326" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.32"/>
+  <rect x="628" y="168" width="480" height="44" rx="12" fill="#111D38" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <circle cx="654" cy="190" r="10" fill="#22D3EE" fill-opacity="0.25" stroke="#22D3EE"/>
+  <rect x="676" y="185" width="144" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="1032" y="182" width="56" height="16" rx="8" fill="#10B981" fill-opacity="0.22"/>
+  <circle cx="1046" cy="190" r="3" fill="#34D399"/>
+
+  <!-- Chat Messages -->
+  <rect x="628" y="232" width="300" height="58" rx="14" fill="#172546"/>
+  <rect x="648" y="248" width="210" height="9" rx="4.5" fill="#BAE6FD"/>
+  <rect x="648" y="266" width="150" height="8" rx="4" fill="#94A3B8"/>
+
+  <rect x="780" y="306" width="328" height="72" rx="14" fill="url(#bubbleGrad)" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <rect x="800" y="324" width="248" height="9" rx="4.5" fill="#F8FAFC"/>
+  <rect x="800" y="342" width="210" height="8" rx="4" fill="#CBD5E1"/>
+  <rect x="800" y="358" width="120" height="8" rx="4" fill="#7DD3FC"/>
+
+  <rect x="628" y="396" width="254" height="36" rx="12" fill="#111D38" stroke="#FFFFFF" stroke-opacity="0.08"/>
+  <rect x="646" y="410" width="142" height="8" rx="4" fill="#7DD3FC"/>
+  <rect x="628" y="446" width="480" height="34" rx="12" fill="#070D1C" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="646" y="459" width="180" height="8" rx="4" fill="#64748B"/>
+  <circle cx="1084" cy="463" r="10" fill="url(#accent)"/>
+
+  <!-- Bottom Metrics Row -->
+  <rect x="64" y="544" width="336" height="148" rx="20" fill="#0D172E" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="92" y="574" width="110" height="10" rx="5" fill="#7DD3FC"/>
+  <rect x="92" y="602" width="180" height="22" rx="8" fill="#F8FAFC"/>
+  <path d="M92 664L150 644L204 654L270 622L364 606" stroke="#22D3EE" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="432" y="544" width="336" height="148" rx="20" fill="#0D172E" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="460" y="574" width="128" height="10" rx="5" fill="#7DD3FC"/>
+  <rect x="460" y="602" width="150" height="22" rx="8" fill="#F8FAFC"/>
+  <rect x="460" y="644" width="276" height="12" rx="6" fill="#1E293B"/>
+  <rect x="460" y="644" width="212" height="12" rx="6" fill="url(#accent)"/>
+
+  <rect x="800" y="544" width="336" height="148" rx="20" fill="#0D172E" fill-opacity="0.82" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <rect x="828" y="574" width="120" height="10" rx="5" fill="#7DD3FC"/>
+  <rect x="828" y="602" width="210" height="22" rx="8" fill="#F8FAFC"/>
+  <rect x="828" y="642" width="248" height="10" rx="5" fill="#94A3B8" fill-opacity="0.5"/>
+
+  <defs>
+    <radialGradient id="bgGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(860 220) rotate(135) scale(640)">
+      <stop stop-color="#2563EB" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#06B6D4" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#060B18" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="bubbleGrad" x1="780" y1="306" x2="1108" y2="378" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1D4ED8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#0891B2" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+</svg>
