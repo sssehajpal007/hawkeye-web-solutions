@@ -115,18 +115,78 @@ export const siteConfig = {
      * unconfigured fields display their standard [Insert ...] marker cleanly.
      */
     lastUpdated: '',
-    websiteUrl: '',
+    websiteUrl: 'https://www.hawkeyewebsolutions.com',
     jurisdictionCity: '',
   },
 
   navigation: [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Services', href: '#services' },
-    { label: 'Our Work', href: '#work' },
-    { label: 'FAQ', href: '#faq' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '/' },
+    { label: 'Services', href: '/services' },
+    { label: 'Our Work', href: '/our-work' },
+    { label: 'FAQs', href: '/faqs' },
+    { label: 'Contact Us', href: '/contact' },
   ],
+
+  pageMeta: {
+    '/': {
+      title: 'Hawkeye Web Solutions | Website Design, AI & Digital Solutions',
+      description:
+        'Hawkeye Web Solutions builds modern websites, AI-powered chatbots and digital solutions to help businesses strengthen their online presence.',
+    },
+    '/services': {
+      title: 'Services | Hawkeye Web Solutions',
+      description:
+        'Explore website design & development, integrations, AI chatbot solutions, UX & performance, SEO, maintenance & support, and social media creatives.',
+    },
+    '/our-work': {
+      title: 'Our Work | Hawkeye Web Solutions',
+      description:
+        'Browse interactive website demos and digital studio concepts built with modern web design, responsive craft and thoughtful technology.',
+    },
+    '/faqs': {
+      title: 'FAQs | Hawkeye Web Solutions',
+      description:
+        'Answers to common questions about website pricing, development timelines, ownership, hosting, WhatsApp & AI integrations, and SEO.',
+    },
+    '/contact': {
+      title: 'Contact Us | Hawkeye Web Solutions',
+      description:
+        'Get in touch with Hawkeye Web Solutions via WhatsApp or our project enquiry form to request a customised quotation.',
+    },
+    '/terms-and-conditions': {
+      title: 'Terms & Conditions | Hawkeye Web Solutions',
+      description:
+        'Terms & Conditions governing website access and enquiries with Hawkeye Web Solutions.',
+    },
+    '/privacy-policy': {
+      title: 'Privacy Policy | Hawkeye Web Solutions',
+      description:
+        'Privacy Policy detailing how Hawkeye Web Solutions collects, uses and protects enquiry information.',
+    },
+  } as Record<string, { title: string; description: string }>,
+
+  tickerRows: {
+    rowOne: [
+      { label: 'WEBSITE DESIGN & DEVELOPMENT', filled: true },
+      { label: 'AI SOLUTIONS', filled: false },
+      { label: 'WEBSITE EXPERIENCE & PERFORMANCE', filled: true },
+      { label: 'WEBSITE INTEGRATIONS', filled: false },
+      { label: 'SEO', filled: true },
+      { label: 'WEBSITE MAINTENANCE & SUPPORT', filled: false },
+      { label: 'SOCIAL MEDIA CONTENT CREATION', filled: true },
+      { label: 'INTELLIGENT DIGITAL EXPERIENCES', filled: false },
+    ],
+    rowTwo: [
+      { label: 'AI-POWERED SOLUTIONS', filled: false },
+      { label: 'WEBSITE EXPERIENCE & PERFORMANCE', filled: true },
+      { label: 'CONVERSION-FOCUSED WEBSITES', filled: false },
+      { label: 'SOCIAL MEDIA CONTENT CREATION', filled: true },
+      { label: 'SMART BUSINESS INTEGRATIONS', filled: false },
+      { label: 'WEBSITE DESIGN & DEVELOPMENT', filled: true },
+      { label: 'WEBSITE MAINTENANCE & SUPPORT', filled: false },
+      { label: 'SEO', filled: true },
+    ],
+  },
 
   hero: {
     headline: 'Your Business Deserves a Powerful Digital Presence.',
@@ -419,6 +479,12 @@ export const siteConfig = {
     heading: "Got Questions? We've Got Answers.",
     items: [
       {
+        id: 'faq-businesses',
+        question: 'What types of businesses do you work with?',
+        answer:
+          'We work with growing businesses, local service providers, clinics, hospitality venues, consultants and emerging brands looking to strengthen their online presence with modern websites, integrations and AI solutions.',
+      },
+      {
         id: 'faq-cost',
         question: 'How much does a website cost?',
         answer:
@@ -426,39 +492,51 @@ export const siteConfig = {
       },
       {
         id: 'faq-timeline',
-        question: 'How long does it take to build a website?',
+        question: 'How long does website development take?',
         answer:
-          'Eligible standard websites can be delivered within 48 hours once we receive all required content, images, approvals and advance payment. Larger projects may take longer.',
+          'Eligible standard websites can be delivered within 48 hours once we receive all required content, images, approvals and advance payment. Larger or more complex projects may require additional time.',
       },
       {
         id: 'faq-mobile',
-        question: 'Will my website work on mobile phones?',
+        question: 'Will my website work on mobile devices?',
         answer:
-          'Yes. All our websites are designed to be responsive and work across mobile phones, tablets and desktop screens.',
+          'Yes. All our websites are designed to be responsive and work cleanly across mobile phones, tablets and desktop screens.',
       },
       {
-        id: 'faq-updates',
-        question: 'Will I be able to update my website later?',
+        id: 'faq-ownership',
+        question: 'Who owns the website and its source code?',
         answer:
-          'Yes. We can help with content changes, image replacements, updates and other modifications after launch. The scope and charges depend on the changes required.',
+          'Ownership and usage rights for client-specific deliverables and source code are clearly defined and agreed upon in the relevant written project agreement before work begins.',
       },
       {
         id: 'faq-hosting',
-        question: 'Do you provide domain names and hosting?',
+        question: 'Do you provide hosting and domain registration?',
         answer:
           'We help you connect your domain and hosting and deploy your website. Domain and hosting charges are separate and are generally paid directly by the client.',
+      },
+      {
+        id: 'faq-updates',
+        question: 'Can I request changes after the website is launched?',
+        answer:
+          'Yes. We can assist with content updates, image replacements, bug fixes and other modifications after launch, with scope and charges agreed based on the changes required.',
+      },
+      {
+        id: 'faq-maintenance',
+        question: 'Do you provide ongoing maintenance?',
+        answer:
+          'Yes. Our Website Maintenance & Support service covers content updates, bug fixes, website monitoring and technical support based on your agreed support requirements.',
       },
       {
         id: 'faq-integrations',
         question: 'Can you integrate WhatsApp and AI chatbots?',
         answer:
-          'Yes. We can integrate WhatsApp contact buttons and AI chatbots, depending on your business requirements and the features selected.',
+          'Yes. We can integrate WhatsApp click-to-chat buttons and AI chatbots that answer common customer questions, share service details and collect enquiries based on information provided by your business.',
       },
       {
-        id: 'faq-getting-started',
-        question: 'What do you need from me to get started?',
+        id: 'faq-seo',
+        question: 'Do you provide SEO services?',
         answer:
-          "We generally need your business information, logo, images, services, contact details and any design references you have. We'll guide you through the process.",
+          'Yes. We provide on-page SEO, technical SEO setup, local SEO foundations and Google Search Console & indexing setup so your website is structured clearly for search engines.',
       },
     ] satisfies FaqItem[],
   },

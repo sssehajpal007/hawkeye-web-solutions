@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react';
 import { ArrowRight, Zap } from 'lucide-react';
 import { MagneticButton } from '@/components/MagneticButton';
 import { siteConfig } from '@/config/siteConfig';
+import { onSpaNavigate, ROUTES } from '@/lib/navigation';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -112,7 +113,8 @@ export function FastDeliverySection() {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <MagneticButton
-              href="#contact"
+              href={ROUTES.contact}
+              onClick={(e) => onSpaNavigate(e, ROUTES.contact)}
               className="hawkeye-btn-primary rounded-xl px-7 py-3.5 text-sm sm:text-base"
             >
               {siteConfig.fastDelivery.ctaLabel}

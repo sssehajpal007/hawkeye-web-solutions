@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   ArrowUpRight,
+  Check,
   CheckCircle2,
   Mail,
   MessageCircle,
@@ -55,7 +56,11 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-export function ContactSection() {
+interface ContactSectionProps {
+  standalone?: boolean;
+}
+
+export function ContactSection({ standalone = false }: ContactSectionProps) {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<SubmitStatus>({ type: 'idle' });
@@ -86,8 +91,7 @@ export function ContactSection() {
         'Please share a few details about your project (at least 10 characters).';
     }
     if (!form.consentAccepted) {
-      next.consentAccepted =
-        'Please confirm that you are 18 years of age or older and agree to the Terms & Conditions and Privacy Policy.';
+      next.consentAccepted = 'Please confirm that you agree before submitting.';
     }
 
     return next;
@@ -204,7 +208,12 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#070915]/45 py-16 sm:py-20"
+      className={cn(
+        'relative overflow-hidden',
+        standalone
+          ? 'bg-transparent pt-36 pb-16 sm:pt-42 sm:pb-20 lg:pt-44'
+          : 'bg-[#070915]/45 py-16 sm:py-20'
+      )}
     >
       <div
         aria-hidden="true"
@@ -224,9 +233,9 @@ export function ContactSection() {
               Contact Us
             </div>
 
-            <h2 className="font-display mt-4 text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="font-display mt-4 text-3xl leading-[1.1] font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
               {siteConfig.contactSection.heading}
-            </h2>
+            </h1>
 
             <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
               {siteConfig.contactSection.subheadline}
@@ -445,26 +454,36 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="consentAccepted"
-                  className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-slate-300 sm:text-[13px]"
+                  className="group flex cursor-pointer items-start gap-3 py-1 text-xs leading-relaxed text-slate-300 select-none sm:text-[13px]"
                 >
-                  <input
-                    id="consentAccepted"
-                    name="consentAccepted"
-                    type="checkbox"
-                    required
-                    checked={form.consentAccepted}
-                    onChange={(e) =>
-                      handleChange('consentAccepted', e.target.checked)
-                    }
-                    aria-invalid={Boolean(errors.consentAccepted)}
-                    aria-describedby={
-                      errors.consentAccepted ? 'consentAccepted-error' : undefined
-                    }
-                    className={cn(
-                      'mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border border-white/25 bg-[#050b1d] accent-cyan-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400',
-                      errors.consentAccepted && 'ring-1 ring-rose-400/80'
-                    )}
-                  />
+                  <span className="relative mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center">
+                    <input
+                      id="consentAccepted"
+                      name="consentAccepted"
+                      type="checkbox"
+                      required
+                      checked={form.consentAccepted}
+                      onChange={(e) =>
+                        handleChange('consentAccepted', e.target.checked)
+                      }
+                      aria-invalid={Boolean(errors.consentAccepted)}
+                      aria-describedby={
+                        errors.consentAccepted
+                          ? 'consentAccepted-error'
+                          : undefined
+                      }
+                      className={cn(
+                        'peer h-5 w-5 cursor-pointer appearance-none rounded-[5px] border-2 bg-[#050b1d] transition-all duration-200 hover:border-cyan-300/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050b1d] checked:border-cyan-400 checked:bg-cyan-400 checked:shadow-[0_0_12px_rgba(34,211,238,0.45)]',
+                        errors.consentAccepted
+                          ? 'border-rose-400 bg-rose-500/10'
+                          : 'border-white/45'
+                      )}
+                    />
+                    <Check
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-3.5 w-3.5 stroke-[3] text-slate-950 opacity-0 transition-opacity duration-150 peer-checked:opacity-100"
+                    />
+                  </span>
                   <span>
                     I confirm that I am 18 years of age or older, and I have
                     read and agree to the{' '}
@@ -493,7 +512,8 @@ export function ContactSection() {
                 {errors.consentAccepted && (
                   <p
                     id="consentAccepted-error"
-                    className="mt-1.5 pl-7 text-xs text-rose-300"
+                    role="alert"
+                    className="mt-1.5 pl-8 text-xs text-rose-300"
                   >
                     {errors.consentAccepted}
                   </p>

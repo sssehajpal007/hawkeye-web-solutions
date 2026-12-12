@@ -3,7 +3,12 @@ import { useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NavbarPrecisionEdge } from '@/components/NavbarPrecisionEdge';
 import { siteConfig } from '@/config/siteConfig';
+import { normalizePathname, onSpaNavigate, ROUTES } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
+
+interface NavbarProps {
+  currentPath: string;
+}
 
 interface SilhouetteMetrics {
   width: number;
@@ -75,7 +80,7 @@ function getResponsiveMetrics(viewportWidth: number, navWidth: number): Silhouet
   };
 }
 
-export function Navbar() {
+export function Navbar({ currentPath }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -124,6 +129,8 @@ export function Navbar() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
+
+  const activePath = normalizePathname(currentPath);
 
   const handleNavClick = () => {
     setMobileOpen(false);
@@ -201,7 +208,8 @@ export function Navbar() {
 
           {/* Left expanded region housing the 1:1 original transparent Hawkeye logo */}
           <a
-            href="#home"
+            href={ROUTES.home}
+            onClick={(e) => onSpaNavigate(e, ROUTES.home, handleNavClick)}
             aria-label={siteConfig.agency.name}
             className="pointer-events-auto relative z-10 flex shrink-0 items-center justify-center rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
             style={{
@@ -233,24 +241,38 @@ export function Navbar() {
           >
             {/* Desktop navigation */}
             <div className="hidden items-center gap-1 lg:flex">
-              {siteConfig.navigation.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="group relative rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
-                >
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-3.5 bottom-1.5 h-px origin-left scale-x-0 bg-gradient-to-r from-blue-400 to-cyan-300 transition-transform duration-200 ease-out group-hover:scale-x-100"
-                  />
-                </a>
-              ))}
+              {siteConfig.navigation.map((item) => {
+                const isActive = activePath === normalizePathname(item.href);
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => onSpaNavigate(e, item.href, handleNavClick)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={cn(
+                      'group relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400',
+                      isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+                    )}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute inset-x-3.5 bottom-1.5 h-px origin-left bg-gradient-to-r from-blue-400 to-cyan-300 transition-transform duration-200 ease-out',
+                        isActive
+                          ? 'scale-x-100'
+                          : 'scale-x-0 group-hover:scale-x-100'
+                      )}
+                    />
+                  </a>
+                );
+              })}
             </div>
 
             <div className="hidden items-center gap-3 lg:flex">
               <a
-                href="#contact"
+                href={ROUTES.contact}
+                onClick={(e) => onSpaNavigate(e, ROUTES.contact, handleNavClick)}
                 className="hawkeye-btn-primary rounded-xl px-4 py-2 text-sm"
               >
                 Get a Quote
@@ -291,22 +313,31 @@ export function Navbar() {
         >
           <div className="rounded-2xl border border-white/15 bg-[#060d20]/96 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.92)] backdrop-blur-2xl">
             <div className="flex flex-col gap-1">
-              {siteConfig.navigation.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={handleNavClick}
-                  tabIndex={mobileOpen ? 0 : -1}
-                  className="rounded-xl px-4 py-3 text-base font-medium text-slate-200 transition-colors hover:bg-white/8 hover:text-white"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {siteConfig.navigation.map((item) => {
+                const isActive = activePath === normalizePathname(item.href);
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => onSpaNavigate(e, item.href, handleNavClick)}
+                    aria-current={isActive ? 'page' : undefined}
+                    tabIndex={mobileOpen ? 0 : -1}
+                    className={cn(
+                      'rounded-xl px-4 py-3 text-base font-medium transition-colors',
+                      isActive
+                        ? 'border border-cyan-400/30 bg-cyan-400/12 text-white'
+                        : 'text-slate-200 hover:bg-white/8 hover:text-white'
+                    )}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </div>
             <div className="mt-3 border-t border-white/10 pt-3">
               <a
-                href="#contact"
-                onClick={handleNavClick}
+                href={ROUTES.contact}
+                onClick={(e) => onSpaNavigate(e, ROUTES.contact, handleNavClick)}
                 tabIndex={mobileOpen ? 0 : -1}
                 className="hawkeye-btn-primary w-full rounded-xl px-5 py-3 text-sm"
               >

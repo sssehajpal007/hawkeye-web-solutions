@@ -1,7 +1,6 @@
-import type { MouseEvent } from 'react';
 import { Mail } from 'lucide-react';
 import { siteConfig } from '@/config/siteConfig';
-import { navigateTo, ROUTES } from '@/lib/navigation';
+import { onSpaNavigate, ROUTES } from '@/lib/navigation';
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -36,15 +35,6 @@ function FacebookIcon({ className }: { className?: string }) {
 }
 
 export function Footer() {
-
-  const handleLegalClick = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-      return;
-    }
-    event.preventDefault();
-    navigateTo(path);
-  };
-
   return (
     <footer className="relative z-10 border-t border-white/10 bg-[#04050c]/82 pt-12 pb-8 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -52,7 +42,8 @@ export function Footer() {
           {/* Agency Brand & Tagline */}
           <div className="lg:col-span-4">
             <a
-              href="#home"
+              href={ROUTES.home}
+              onClick={(e) => onSpaNavigate(e, ROUTES.home)}
               aria-label={siteConfig.agency.name}
               className="inline-block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
             >
@@ -84,6 +75,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
+                    onClick={(e) => onSpaNavigate(e, item.href)}
                     className="text-slate-400 transition-colors hover:text-cyan-300"
                   >
                     {item.label}
@@ -102,7 +94,8 @@ export function Footer() {
               {siteConfig.services.items.map((service) => (
                 <li key={service.id}>
                   <a
-                    href="#services"
+                    href={ROUTES.services}
+                    onClick={(e) => onSpaNavigate(e, ROUTES.services)}
                     className="text-slate-400 transition-colors hover:text-cyan-300"
                   >
                     {service.title}
@@ -164,14 +157,14 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href={ROUTES.terms}
-              onClick={(e) => handleLegalClick(e, ROUTES.terms)}
+              onClick={(e) => onSpaNavigate(e, ROUTES.terms)}
               className="text-slate-400 transition-colors hover:text-cyan-300"
             >
               Terms &amp; Conditions
             </a>
             <a
               href={ROUTES.privacy}
-              onClick={(e) => handleLegalClick(e, ROUTES.privacy)}
+              onClick={(e) => onSpaNavigate(e, ROUTES.privacy)}
               className="text-slate-400 transition-colors hover:text-cyan-300"
             >
               Privacy Policy

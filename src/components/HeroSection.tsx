@@ -19,6 +19,7 @@ import Aurora from '@/components/ui/Aurora';
 import { DotPattern } from '@/components/ui/dot-pattern';
 import { Particles } from '@/components/ui/particles';
 import { siteConfig } from '@/config/siteConfig';
+import { onSpaNavigate, ROUTES } from '@/lib/navigation';
 
 const HeroNeuralCore = lazy(() => import('@/components/HeroNeuralCore'));
 
@@ -316,14 +317,16 @@ export function HeroSection() {
 
           <div className="hero-cta-group mt-7 flex flex-wrap items-center gap-4">
             <MagneticButton
-              href="#contact"
+              href={ROUTES.contact}
+              onClick={(e) => onSpaNavigate(e, ROUTES.contact)}
               className="hawkeye-btn-primary rounded-xl px-6 py-3.5 text-sm sm:text-base"
             >
               {siteConfig.hero.primaryCta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </MagneticButton>
             <MagneticButton
-              href="#work"
+              href={ROUTES.ourWork}
+              onClick={(e) => onSpaNavigate(e, ROUTES.ourWork)}
               className="hawkeye-btn-secondary rounded-xl px-6 py-3.5 text-sm sm:text-base"
             >
               <Compass className="h-4 w-4 text-cyan-300" aria-hidden="true" />

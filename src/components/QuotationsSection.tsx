@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { MagneticButton } from '@/components/MagneticButton';
 import { DotPattern } from '@/components/ui/dot-pattern';
 import { siteConfig } from '@/config/siteConfig';
+import { onSpaNavigate, ROUTES } from '@/lib/navigation';
 
 export function QuotationsSection() {
   return (
@@ -54,7 +55,8 @@ export function QuotationsSection() {
 
         <div className="mt-10">
           <MagneticButton
-            href="#contact"
+            href={ROUTES.contact}
+            onClick={(e) => onSpaNavigate(e, ROUTES.contact)}
             className="hawkeye-btn-primary rounded-xl px-8 py-4 text-sm sm:text-base"
           >
             {siteConfig.quotations.ctaLabel}

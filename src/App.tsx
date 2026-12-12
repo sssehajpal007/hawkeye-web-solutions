@@ -1,32 +1,40 @@
 import { useEffect, useState, type MouseEvent } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from '@/components/Navbar';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { StudioBackground } from '@/components/StudioBackground';
 import { HeroSection } from '@/components/HeroSection';
-import { AboutSection } from '@/components/AboutSection';
-import { ServicesSection } from '@/components/ServicesSection';
+import { CapabilitiesTickerSection } from '@/components/CapabilitiesTickerSection';
 import { WhyWebsiteSection } from '@/components/WhyWebsiteSection';
-import { PortfolioSection } from '@/components/PortfolioSection';
 import { ProcessSection } from '@/components/ProcessSection';
 import { FastDeliverySection } from '@/components/FastDeliverySection';
-import { FaqSection } from '@/components/FaqSection';
 import { QuotationsSection } from '@/components/QuotationsSection';
-import { ContactSection } from '@/components/ContactSection';
+import { ServicesPage } from '@/components/ServicesPage';
+import { OurWorkPage } from '@/components/OurWorkPage';
+import { FaqsPage } from '@/components/FaqsPage';
+import { ContactPage } from '@/components/ContactPage';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { TermsPage } from '@/components/TermsPage';
 import { PrivacyPage } from '@/components/PrivacyPage';
 import Noise from '@/components/ui/Noise';
+import { siteConfig } from '@/config/siteConfig';
 import {
   NAVIGATE_EVENT,
   navigateTo,
   normalizePathname,
   ROUTES,
+  SITE_ORIGIN,
 } from '@/lib/navigation';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
   const [pathname, setPathname] = useState<string>(() =>
-    typeof window !== 'undefined' ? normalizePathname(window.location.pathname) : ROUTES.home
+    typeof window !== 'undefined'
+      ? normalizePathname(window.location.pathname)
+      : ROUTES.home
   );
 
   useEffect(() => {
@@ -43,20 +51,35 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (pathname === ROUTES.terms) {
-      document.title = 'Terms & Conditions | Hawkeye Web Solutions';
-    } else if (pathname === ROUTES.privacy) {
-      document.title = 'Privacy Policy | Hawkeye Web Solutions';
-    } else {
-      document.title =
-        'Hawkeye Web Solutions | Website Design, AI & Digital Solutions';
+    const meta = siteConfig.pageMeta[pathname] ?? siteConfig.pageMeta['/'];
+    document.title = meta.title;
+
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) {
+      descEl.setAttribute('content', meta.description);
     }
+
+    const canonicalPath = siteConfig.pageMeta[pathname] ? pathname : '/';
+    const canonicalHref =
+      canonicalPath === '/'
+        ? `${SITE_ORIGIN}/`
+        : `${SITE_ORIGIN}${canonicalPath}`;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute('href', canonicalHref);
+    }
+
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
+
+    const raf = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    return () => cancelAnimationFrame(raf);
   }, [pathname]);
 
-  const isLegalPage = pathname === ROUTES.terms || pathname === ROUTES.privacy;
-
   const handleRootClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (!isLegalPage) return;
     if (
       event.defaultPrevented ||
       event.metaKey ||
@@ -69,9 +92,38 @@ export function App() {
 
     const anchor = (event.target as HTMLElement | null)?.closest('a');
     const href = anchor?.getAttribute('href');
-    if (href && href.startsWith('#')) {
+    if (href && href.startsWith('#') && pathname !== ROUTES.home) {
       event.preventDefault();
       navigateTo(`${ROUTES.home}${href}`);
+    }
+  };
+
+  const renderPageContent = () => {
+    switch (pathname) {
+      case ROUTES.services:
+        return <ServicesPage />;
+      case ROUTES.ourWork:
+        return <OurWorkPage />;
+      case ROUTES.faqs:
+        return <FaqsPage />;
+      case ROUTES.contact:
+        return <ContactPage />;
+      case ROUTES.terms:
+        return <TermsPage />;
+      case ROUTES.privacy:
+        return <PrivacyPage />;
+      case ROUTES.home:
+      default:
+        return (
+          <>
+            <HeroSection />
+            <CapabilitiesTickerSection />
+            <WhyWebsiteSection />
+            <ProcessSection />
+            <FastDeliverySection />
+            <QuotationsSection />
+          </>
+        );
     }
   };
 
@@ -101,27 +153,10 @@ export function App() {
       </a>
 
       <ScrollProgress />
-      <Navbar />
+      <Navbar currentPath={pathname} />
 
       <main id="main-content" className="relative z-10">
-        {pathname === ROUTES.terms ? (
-          <TermsPage />
-        ) : pathname === ROUTES.privacy ? (
-          <PrivacyPage />
-        ) : (
-          <>
-            <HeroSection />
-            <AboutSection />
-            <ServicesSection />
-            <WhyWebsiteSection />
-            <PortfolioSection />
-            <ProcessSection />
-            <FastDeliverySection />
-            <FaqSection />
-            <QuotationsSection />
-            <ContactSection />
-          </>
-        )}
+        {renderPageContent()}
       </main>
 
       <Footer />
