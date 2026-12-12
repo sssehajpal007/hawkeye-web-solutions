@@ -50,7 +50,7 @@ export function ProcessSection() {
     <section
       id="process"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-white/10 bg-[#070a18]/48 py-16 sm:py-20"
+      className="relative overflow-hidden bg-gradient-to-b from-transparent via-[#070a18]/50 to-transparent pt-16 pb-14 sm:pt-20 sm:pb-16"
     >
       <AnimatedGridPattern
         numSquares={18}

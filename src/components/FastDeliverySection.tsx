@@ -34,17 +34,21 @@ export function FastDeliverySection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-y border-cyan-300/18 bg-gradient-to-r from-[#0c1636]/72 via-[#151138]/62 to-[#0a1930]/72 py-14 backdrop-blur-sm sm:py-18"
+      className="relative overflow-hidden py-14 sm:py-18"
     >
-      {/* Atmospheric Horizon Lighting */}
+      {/* Atmospheric Horizon Lighting with smooth vertical edge feathering */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            'radial-gradient(ellipse 55% 65% at 28% 50%, rgba(34, 211, 238, 0.16), transparent 70%), radial-gradient(ellipse 50% 60% at 80% 50%, rgba(139, 92, 246, 0.16), transparent 70%)',
-        }}
-      />
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#0c1636]/72 via-[#151138]/62 to-[#0a1930]/72 [mask-image:linear-gradient(to_bottom,transparent_0%,#000_16%,#000_84%,transparent_100%)]"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 55% 65% at 28% 50%, rgba(34, 211, 238, 0.16), transparent 70%), radial-gradient(ellipse 50% 60% at 80% 50%, rgba(139, 92, 246, 0.16), transparent 70%)',
+          }}
+        />
+      </div>
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Precision Timer-Inspired Concentric Ring Visual */}
@@ -111,7 +115,7 @@ export function FastDeliverySection() {
             {siteConfig.fastDelivery.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex w-full flex-col items-center justify-center gap-3.5 text-center md:flex-row md:flex-wrap md:items-center md:justify-start md:gap-4 md:text-left">
             <MagneticButton
               href={ROUTES.contact}
               onClick={(e) => onSpaNavigate(e, ROUTES.contact)}

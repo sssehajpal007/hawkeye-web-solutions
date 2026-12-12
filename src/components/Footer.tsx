@@ -1,4 +1,5 @@
 import { Mail } from 'lucide-react';
+import { SectionTransition } from '@/components/SectionTransition';
 import { siteConfig } from '@/config/siteConfig';
 import { onSpaNavigate, ROUTES } from '@/lib/navigation';
 
@@ -36,7 +37,9 @@ function FacebookIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#04050c]/82 pt-12 pb-8 backdrop-blur-md">
+    <>
+      <SectionTransition />
+      <footer className="relative z-10 bg-gradient-to-b from-[#04050c]/70 to-[#04050c]/92 pt-12 pb-8 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Agency Brand & Tagline */}
@@ -177,5 +180,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

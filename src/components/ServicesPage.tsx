@@ -14,6 +14,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { MagneticButton } from '@/components/MagneticButton';
+import { SectionTransition } from '@/components/SectionTransition';
 import { ServiceVisual } from '@/components/ServiceVisuals';
 import { TiltSurface } from '@/components/TiltSurface';
 import { DotPattern } from '@/components/ui/dot-pattern';
@@ -115,7 +116,7 @@ export function ServicesPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
-        <header className="grid grid-cols-1 items-end gap-6 border-b border-white/10 pb-8 lg:grid-cols-12">
+        <header className="grid grid-cols-1 items-end gap-6 pb-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="services-hero-stagger inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-cyan-300 uppercase">
               <span className="h-px w-8 bg-gradient-to-r from-cyan-400 to-violet-400" />
@@ -135,8 +136,10 @@ export function ServicesPage() {
           </div>
         </header>
 
+        <SectionTransition compact className="mt-2 mb-6" />
+
         {/* 7 Expandable Capability Modules (all collapsed initially) */}
-        <div className="mt-8 space-y-4">
+        <div className="space-y-4">
           {siteConfig.services.items.map((service, idx) => {
             const isOpen = openId === service.id;
             const Icon = serviceIcons[service.iconKey] ?? Globe;
@@ -315,8 +318,10 @@ export function ServicesPage() {
           })}
         </div>
 
+        <SectionTransition compact className="my-10 sm:my-12" />
+
         {/* Bottom CTA Banner */}
-        <div className="mt-12 rounded-3xl border border-cyan-300/20 bg-gradient-to-r from-[#0c1636]/75 via-[#151138]/65 to-[#0a1930]/75 p-7 backdrop-blur-xl sm:p-10">
+        <div className="rounded-3xl border border-cyan-300/20 bg-gradient-to-r from-[#0c1636]/75 via-[#151138]/65 to-[#0a1930]/75 p-7 backdrop-blur-xl sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold tracking-[0.2em] text-cyan-300 uppercase">

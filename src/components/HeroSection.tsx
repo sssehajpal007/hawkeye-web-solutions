@@ -364,7 +364,7 @@ export function HeroSection() {
             />
 
             {/* Lazy-loaded Three.js 3D Neural Core across all viewports (with static fallback when reduced motion is requested) */}
-            <div className="relative h-[86%] w-[86%]">
+            <div className="relative aspect-square h-[106%] w-[106%] shrink-0">
               {!reducedMotion ? (
                 <Suspense fallback={<HeroStaticCore />}>
                   <HeroNeuralCore scrollProgressRef={scrollProgressRef} />
@@ -439,12 +439,6 @@ export function HeroSection() {
           </div>
         </div>
       </div>
-
-      {/* Subtle bottom hairline fade into About */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-300/20 to-transparent"
-      />
     </section>
   );
 }

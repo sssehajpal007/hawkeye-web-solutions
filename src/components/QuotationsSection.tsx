@@ -8,7 +8,7 @@ export function QuotationsSection() {
   return (
     <section
       id="quotations"
-      className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#111333]/55 via-[#090d20]/42 to-transparent py-14 sm:py-18"
+      className="relative overflow-hidden bg-gradient-to-b from-transparent via-[#101330]/48 to-transparent pt-12 pb-14 sm:pt-14 sm:pb-16"
     >
       <DotPattern
         width={24}

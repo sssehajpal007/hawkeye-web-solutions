@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { MagneticButton } from '@/components/MagneticButton';
+import { SectionTransition } from '@/components/SectionTransition';
 import { TiltSurface } from '@/components/TiltSurface';
 import { DotPattern } from '@/components/ui/dot-pattern';
 import SpotlightCard from '@/components/ui/SpotlightCard';
@@ -94,7 +95,7 @@ export function OurWorkPage() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Editorial Page Header */}
-        <header className="flex flex-col justify-between gap-5 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
+        <header className="flex flex-col justify-between gap-5 pb-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <div className="work-hero-stagger inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-cyan-300 uppercase">
               <span className="h-px w-8 bg-gradient-to-r from-cyan-400 to-violet-400" />
@@ -117,8 +118,10 @@ export function OurWorkPage() {
           </div>
         </header>
 
+        <SectionTransition compact className="mt-2 mb-8" />
+
         {/* Responsive Demo Gallery Grid */}
-        <div className="portfolio-grid mt-10 grid grid-cols-1 items-stretch gap-7 md:grid-cols-2">
+        <div className="portfolio-grid grid grid-cols-1 items-stretch gap-7 md:grid-cols-2">
           {siteConfig.portfolio.projects.map((project, idx) => (
             <div key={project.id} className="portfolio-card h-full">
               <TiltSurface maxTilt={3.5} className="h-full">
@@ -244,8 +247,10 @@ export function OurWorkPage() {
           ))}
         </div>
 
+        <SectionTransition compact className="my-10 sm:my-12" />
+
         {/* Bottom Custom Website CTA */}
-        <div className="mt-12 rounded-3xl border border-white/12 bg-[#0a1026]/70 p-7 backdrop-blur-xl sm:p-10">
+        <div className="rounded-3xl border border-white/12 bg-[#0a1026]/70 p-7 backdrop-blur-xl sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold tracking-[0.2em] text-cyan-300 uppercase">

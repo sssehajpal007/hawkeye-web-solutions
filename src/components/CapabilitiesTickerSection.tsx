@@ -122,7 +122,7 @@ export function CapabilitiesTickerSection() {
   return (
     <section
       aria-label="Agency capabilities overview"
-      className="relative overflow-hidden border-y border-white/10 bg-[#080A10]/90 py-10 sm:py-13 lg:py-15"
+      className="relative overflow-hidden bg-gradient-to-b from-transparent via-[#080a12]/82 to-transparent py-10 sm:py-13 lg:py-15"
     >
       {/* Clean edge horizon fades */}
       <div

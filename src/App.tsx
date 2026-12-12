@@ -8,8 +8,8 @@ import { HeroSection } from '@/components/HeroSection';
 import { CapabilitiesTickerSection } from '@/components/CapabilitiesTickerSection';
 import { WhyWebsiteSection } from '@/components/WhyWebsiteSection';
 import { ProcessSection } from '@/components/ProcessSection';
-import { FastDeliverySection } from '@/components/FastDeliverySection';
 import { QuotationsSection } from '@/components/QuotationsSection';
+import { SectionTransition } from '@/components/SectionTransition';
 import { ServicesPage } from '@/components/ServicesPage';
 import { OurWorkPage } from '@/components/OurWorkPage';
 import { FaqsPage } from '@/components/FaqsPage';
@@ -117,10 +117,13 @@ export function App() {
         return (
           <>
             <HeroSection />
+            <SectionTransition />
             <CapabilitiesTickerSection />
+            <SectionTransition />
             <WhyWebsiteSection />
+            <SectionTransition />
             <ProcessSection />
-            <FastDeliverySection />
+            <SectionTransition />
             <QuotationsSection />
           </>
         );

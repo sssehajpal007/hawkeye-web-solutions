@@ -80,7 +80,7 @@ export function WhyWebsiteSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-y border-white/10 bg-[#0a1026]/45 py-16 backdrop-blur-[2px] sm:py-20"
+      className="relative overflow-hidden bg-gradient-to-b from-transparent via-[#0a1026]/48 to-transparent py-16 backdrop-blur-[2px] sm:py-20"
     >
       <DotPattern
         width={24}

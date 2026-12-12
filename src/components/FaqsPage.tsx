@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ArrowRight, ChevronDown, MessageCircle } from 'lucide-react';
 import { MagneticButton } from '@/components/MagneticButton';
+import { SectionTransition } from '@/components/SectionTransition';
 import { DotPattern } from '@/components/ui/dot-pattern';
 import SpotlightCard from '@/components/ui/SpotlightCard';
 import { buildWhatsAppUrl, siteConfig } from '@/config/siteConfig';
@@ -178,8 +179,10 @@ export function FaqsPage() {
           </div>
         </div>
 
+        <SectionTransition compact className="my-10 sm:my-12" />
+
         {/* Bottom CTA Directing Visitors to /contact */}
-        <div className="mt-14 rounded-3xl border border-cyan-300/20 bg-gradient-to-r from-[#0c1636]/75 via-[#151138]/65 to-[#0a1930]/75 p-7 backdrop-blur-xl sm:p-10">
+        <div className="rounded-3xl border border-cyan-300/20 bg-gradient-to-r from-[#0c1636]/75 via-[#151138]/65 to-[#0a1930]/75 p-7 backdrop-blur-xl sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold tracking-[0.2em] text-cyan-300 uppercase">

@@ -195,7 +195,7 @@ export default function HeroNeuralCore({
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0, 6.2);
+    camera.position.set(0, 0, 7.65);
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -211,10 +211,11 @@ export default function HeroNeuralCore({
     renderer.setPixelRatio(initialDpr);
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
+    renderer.domElement.style.display = 'block';
     container.appendChild(renderer.domElement);
 
     const computePointScale = (h: number, dpr: number) =>
-      Math.max(66, Math.min(108, h * 0.17)) * dpr;
+      Math.max(72, Math.min(126, h * 0.175)) * dpr;
 
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
@@ -485,11 +486,11 @@ export default function HeroNeuralCore({
     ring2.rotation.set(-Math.PI * 0.28, Math.PI * 0.3, 0);
     rootGroup.add(ring2);
 
-    // 5. Ambient orbiting data particles (circular soft shader sprites)
+    // 5. Ambient orbiting data particles constrained safely inside the rotational envelope
     const particleCount = 120;
     const particlePositions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
-      const r = 2.4 + Math.random() * 1.9;
+      const r = 1.95 + Math.random() * 0.65;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       particlePositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
@@ -571,7 +572,7 @@ export default function HeroNeuralCore({
         elapsed * 0.22 + scrollP * Math.PI * 0.9 + pointer.x * 0.42;
       rootGroup.rotation.x =
         Math.sin(elapsed * 0.35) * 0.12 + scrollP * 0.55 + pointer.y * 0.3;
-      rootGroup.scale.setScalar(1 + scrollP * 0.18);
+      rootGroup.scale.setScalar(1 + scrollP * 0.1);
 
       innerMesh.rotation.y = -elapsed * 0.38;
       innerMesh.rotation.z = elapsed * 0.2;
