@@ -333,18 +333,6 @@ export function HeroSection() {
               {siteConfig.hero.secondaryCta}
             </MagneticButton>
           </div>
-
-          <div className="hero-subtitle mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs font-medium tracking-wider text-slate-400 uppercase">
-            <span>Web Architecture</span>
-            <span className="text-cyan-400/60" aria-hidden="true">
-              /
-            </span>
-            <span>AI Assistants</span>
-            <span className="text-violet-400/60" aria-hidden="true">
-              /
-            </span>
-            <span>Motion &amp; 3D UX</span>
-          </div>
         </div>
 
         {/* Right column: 3D Neural Core + 8 Balanced Orbital Capability Labels */}

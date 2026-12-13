@@ -14,7 +14,6 @@ import { ServicesPage } from '@/components/ServicesPage';
 import { OurWorkPage } from '@/components/OurWorkPage';
 import { FaqsPage } from '@/components/FaqsPage';
 import { ContactPage } from '@/components/ContactPage';
-import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { TermsPage } from '@/components/TermsPage';
 import { PrivacyPage } from '@/components/PrivacyPage';
@@ -163,7 +162,6 @@ export function App() {
       </main>
 
       <Footer />
-      <FloatingWhatsApp />
     </div>
   );
 }

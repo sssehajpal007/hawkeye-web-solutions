@@ -1,6 +1,7 @@
 import { Mail } from 'lucide-react';
 import { SectionTransition } from '@/components/SectionTransition';
-import { siteConfig } from '@/config/siteConfig';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
+import { buildWhatsAppUrl, siteConfig } from '@/config/siteConfig';
 import { onSpaNavigate, ROUTES } from '@/lib/navigation';
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -36,6 +37,8 @@ function FacebookIcon({ className }: { className?: string }) {
 }
 
 export function Footer() {
+  const whatsappUrl = buildWhatsAppUrl();
+
   return (
     <>
       <SectionTransition />
@@ -117,7 +120,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex items-center gap-3 text-slate-300 transition-colors hover:text-cyan-200"
+                  className="inline-flex items-center gap-3 text-slate-300 transition-colors hover:text-cyan-200 active:scale-[0.98]"
                 >
                   <Mail
                     className="h-4 w-4 shrink-0 text-cyan-300"
@@ -131,7 +134,7 @@ export function Footer() {
                   href={siteConfig.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-slate-300 transition-colors hover:text-sky-200"
+                  className="inline-flex items-center gap-3 text-slate-300 transition-colors hover:text-sky-200 active:scale-[0.98]"
                 >
                   <InstagramIcon className="h-4 w-4 shrink-0 text-sky-300" />
                   <span>{siteConfig.contact.instagramHandle}</span>
@@ -142,17 +145,29 @@ export function Footer() {
                   href={siteConfig.contact.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-slate-300 transition-colors hover:text-blue-200"
+                  className="inline-flex items-center gap-3 text-slate-300 transition-colors hover:text-blue-200 active:scale-[0.98]"
                 >
                   <FacebookIcon className="h-4 w-4 shrink-0 text-blue-400" />
                   <span>{siteConfig.contact.facebookHandle}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with us on WhatsApp"
+                  className="group inline-flex items-center gap-3 text-slate-300 transition-[color,transform] duration-200 hover:text-emerald-300 active:scale-[0.98]"
+                >
+                  <WhatsAppIcon className="h-4 w-4 shrink-0 text-emerald-400 transition-transform duration-200 group-hover:scale-110" />
+                  <span>WhatsApp</span>
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/8 pt-8 pr-16 text-xs text-slate-500 sm:flex-row sm:items-center sm:pr-44">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/8 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>
             &copy; {siteConfig.agency.copyrightYear} {siteConfig.agency.name}.
             All rights reserved.

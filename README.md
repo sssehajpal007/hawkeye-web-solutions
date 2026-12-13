@@ -17,9 +17,17 @@ Before launching to production, update the following fields in `src/config/siteC
    - `contact.whatsappDisplay` — Formatted display number
    - `contact.instagramUrl` & `contact.instagramHandle`
    - `contact.facebookUrl` & `contact.facebookHandle`
-3. **Contact Form Backend (`contact.formEndpoint`)**:
-   - Currently `formEndpoint` is `''` (frontend-only). When empty, the form validates all fields and presents a pre-filled **Send via WhatsApp** / **Open in Email App** handoff rather than faking a submission.
-   - To enable direct form submissions, set `contact.formEndpoint` to a Formspree (`https://formspree.io/f/your-id`), Web3Forms, or custom `POST` JSON API URL.
+3. **Contact Form Email Delivery (`/api/contact` + Resend)**:
+   - Form submissions post to `siteConfig.contact.formEndpoint` (`/api/contact`), backed by the serverless endpoint in `api/contact.ts`.
+   - All email credentials stay strictly server-side using Resend.
+   - **Local setup**:
+     1. Copy `.env.example` to `.env.local` (already git-ignored).
+     2. Set `RESEND_API_KEY`, `CONTACT_TO_EMAIL=hello@hawkeyewebsolutions.com`, and `CONTACT_FROM_EMAIL` to your verified Resend sender (for example `Hawkeye Web Solutions <website@send.hawkeyewebsolutions.com>`).
+     3. Run `npm run dev` (the Vite dev middleware forwards `/api/contact` directly to `api/contact.ts`) or `vercel dev`.
+   - **Vercel setup**:
+     1. In Vercel **Project Settings → Environment Variables**, add `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` for Production/Preview (never prefix with `VITE_`).
+     2. Verify your sending subdomain (e.g. `send.hawkeyewebsolutions.com`) in Resend before going live without touching existing root domain email/MX records.
+     3. Trigger a fresh deployment (`vercel --prod`) after adding the environment variables.
 4. **Portfolio Projects (`portfolio.projects`)**:
    - Currently includes four clearly labelled **Demo Projects** with desktop and mobile mockups in `public/portfolio/`.
    - Replace `title`, `category`, `description`, `desktopImage`, `mobileImage`, `liveUrl`, and set `isDemo: false` as live client launches are added.

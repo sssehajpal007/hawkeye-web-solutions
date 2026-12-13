@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
-  ArrowUpRight,
   Check,
   CheckCircle2,
-  Mail,
-  MessageCircle,
   Send,
   ShieldCheck,
 } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/WhatsAppIcon';
 import SpotlightCard from '@/components/ui/SpotlightCard';
 import { buildWhatsAppUrl, siteConfig } from '@/config/siteConfig';
 import { ROUTES } from '@/lib/navigation';
@@ -30,8 +28,7 @@ type SubmitStatus =
   | { type: 'idle' }
   | { type: 'submitting' }
   | { type: 'success'; message: string }
-  | { type: 'unconfigured'; whatsappUrl: string; mailtoUrl: string }
-  | { type: 'error'; message: string };
+  | { type: 'error'; message: string; whatsappUrl?: string };
 
 const INITIAL_FORM: FormState = {
   fullName: '',
@@ -42,19 +39,6 @@ const INITIAL_FORM: FormState = {
   consentAccepted: false,
   websiteTrap: '',
 };
-
-function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.88 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.51 0 1.48 1.08 2.91 1.23 3.11.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
-    </svg>
-  );
-}
 
 interface ContactSectionProps {
   standalone?: boolean;
@@ -125,6 +109,10 @@ export function ContactSection({ standalone = false }: ContactSectionProps) {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
+    if (status.type === 'submitting') {
+      return;
+    }
+
     if (form.websiteTrap.trim() !== '') {
       return;
     }
@@ -146,22 +134,7 @@ export function ContactSection({ standalone = false }: ContactSectionProps) {
       return;
     }
 
-    const endpoint = siteConfig.contact.formEndpoint.trim();
-
-    if (!endpoint) {
-      const summary = buildPrefilledMessage();
-      const whatsappUrl = buildWhatsAppUrl(summary);
-      const mailtoUrl = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(
-        `Project Enquiry — ${form.businessName.trim()}`
-      )}&body=${encodeURIComponent(summary)}`;
-
-      setStatus({
-        type: 'unconfigured',
-        whatsappUrl,
-        mailtoUrl,
-      });
-      return;
-    }
+    const endpoint = siteConfig.contact.formEndpoint.trim() || '/api/contact';
 
     try {
       setStatus({ type: 'submitting' });
@@ -178,29 +151,49 @@ export function ContactSection({ standalone = false }: ContactSectionProps) {
           whatsapp: form.whatsapp.trim(),
           projectDetails: form.projectDetails.trim(),
           consentAccepted: form.consentAccepted,
+          websiteTrap: form.websiteTrap,
         }),
       });
 
-      if (!res.ok) {
-        throw new Error(`Submission failed with status ${res.status}`);
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        message?: string;
+        fieldErrors?: FormErrors;
+      } | null;
+
+      if (!res.ok || data?.ok !== true) {
+        if (data?.fieldErrors && Object.keys(data.fieldErrors).length > 0) {
+          setErrors(data.fieldErrors);
+        }
+        setStatus({
+          type: 'error',
+          message:
+            data?.error ??
+            'We could not deliver your enquiry by email right now. Please try again or reach out directly via WhatsApp.',
+          whatsappUrl: buildWhatsAppUrl(buildPrefilledMessage()),
+        });
+        return;
       }
 
       setForm(INITIAL_FORM);
+      setErrors({});
+      formLoadedAt.current = Date.now();
       setStatus({
         type: 'success',
         message:
-          'Thank you! Your enquiry has been received. We will review your project details and get back to you soon.',
+          data.message ??
+          'Thank you! Your enquiry has been sent to our team. We will review your project details and get back to you soon.',
       });
     } catch {
       setStatus({
         type: 'error',
         message:
-          'We could not submit the form right now. Please reach out directly via WhatsApp or email.',
+          'We could not submit the form right now. Your details have been kept above so you can retry or reach out directly via WhatsApp.',
+        whatsappUrl: buildWhatsAppUrl(buildPrefilledMessage()),
       });
     }
   };
-
-  const defaultWhatsAppHref = buildWhatsAppUrl();
 
   const inputBaseClass =
     'mt-1.5 w-full rounded-xl border border-white/12 bg-[#050b1d]/90 px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-cyan-400 focus:bg-[#08122b] focus:outline-none';
@@ -220,14 +213,14 @@ export function ContactSection({ standalone = false }: ContactSectionProps) {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(ellipse 50% 55% at 18% 65%, rgba(16, 185, 129, 0.08), transparent 70%), radial-gradient(ellipse 55% 55% at 82% 40%, rgba(56, 189, 248, 0.12), transparent 72%)',
+            'radial-gradient(ellipse 50% 55% at 18% 45%, rgba(99, 102, 241, 0.1), transparent 70%), radial-gradient(ellipse 55% 55% at 82% 40%, rgba(56, 189, 248, 0.12), transparent 72%)',
         }}
       />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-8">
-        {/* LEFT COLUMN — EDITORIAL HEADING + PROMINENT WHATSAPP */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-14 lg:px-8">
+        {/* LEFT COLUMN — EDITORIAL HEADING & INTRO */}
         <div className="flex flex-col justify-center lg:col-span-5">
-          <div>
+          <div className="max-w-xl lg:max-w-none">
             <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.22em] text-cyan-300 uppercase">
               <span className="h-px w-8 bg-gradient-to-r from-cyan-400 to-violet-400" />
               Contact Us
@@ -240,34 +233,6 @@ export function ContactSection({ standalone = false }: ContactSectionProps) {
             <p className="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
               {siteConfig.contactSection.subheadline}
             </p>
-
-            {/* Prominent WhatsApp CTA */}
-            <div className="mt-8 rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-emerald-500/15 to-[#061124] p-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-400/35 bg-emerald-500/15 text-emerald-300">
-                  <WhatsAppIcon className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-[11px] font-semibold tracking-wider text-emerald-300 uppercase">
-                    Direct Conversation
-                  </p>
-                  <p className="font-display text-lg font-bold text-white">
-                    Chat on WhatsApp
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={defaultWhatsAppHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-5 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_14px_34px_-10px_rgba(16,185,129,0.65)] transition-[transform,background-color] duration-200 hover:bg-emerald-400 active:scale-[0.98]"
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                Whatsapp Us
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
           </div>
         </div>
 
@@ -454,7 +419,7 @@ export function ContactSection({ standalone = false }: ContactSectionProps) {
               <div>
                 <label
                   htmlFor="consentAccepted"
-                  className="group flex cursor-pointer items-start gap-3 py-1 text-xs leading-relaxed text-slate-300 select-none sm:text-[13px]"
+                  className="flex cursor-pointer items-start gap-3.5 py-2 text-xs leading-relaxed text-slate-300 select-none sm:text-[13px]"
                 >
                   <span className="relative mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center">
                     <input
@@ -472,17 +437,41 @@ export function ContactSection({ standalone = false }: ContactSectionProps) {
                           ? 'consentAccepted-error'
                           : undefined
                       }
-                      className={cn(
-                        'peer h-5 w-5 cursor-pointer appearance-none rounded-[5px] border-2 bg-[#050b1d] transition-all duration-200 hover:border-cyan-300/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050b1d] checked:border-cyan-400 checked:bg-cyan-400 checked:shadow-[0_0_12px_rgba(34,211,238,0.45)]',
-                        errors.consentAccepted
-                          ? 'border-rose-400 bg-rose-500/10'
-                          : 'border-white/45'
-                      )}
+                      style={{
+                        WebkitAppearance: 'none',
+                        appearance: 'none',
+                        boxSizing: 'border-box',
+                        width: '20px',
+                        height: '20px',
+                        minWidth: '20px',
+                        minHeight: '20px',
+                        margin: 0,
+                        padding: 0,
+                        borderRadius: '5px',
+                        borderWidth: '2px',
+                        borderStyle: 'solid',
+                        borderColor: form.consentAccepted
+                          ? '#22d3ee'
+                          : errors.consentAccepted
+                            ? '#fb7185'
+                            : 'rgba(56, 189, 248, 0.78)',
+                        backgroundColor: form.consentAccepted
+                          ? '#22d3ee'
+                          : errors.consentAccepted
+                            ? 'rgba(244, 63, 94, 0.14)'
+                            : 'rgba(6, 12, 28, 0.85)',
+                        boxShadow: form.consentAccepted
+                          ? '0 0 12px rgba(34, 211, 238, 0.45)'
+                          : 'inset 0 0 0 1px rgba(56, 189, 248, 0.12)',
+                      }}
+                      className="block shrink-0 cursor-pointer transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050b1d]"
                     />
-                    <Check
-                      aria-hidden="true"
-                      className="pointer-events-none absolute h-3.5 w-3.5 stroke-[3] text-slate-950 opacity-0 transition-opacity duration-150 peer-checked:opacity-100"
-                    />
+                    {form.consentAccepted && (
+                      <Check
+                        aria-hidden="true"
+                        className="pointer-events-none absolute h-3.5 w-3.5 stroke-[3] text-slate-950"
+                      />
+                    )}
                   </span>
                   <span>
                     I confirm that I am 18 years of age or older, and I have
@@ -523,10 +512,25 @@ export function ContactSection({ standalone = false }: ContactSectionProps) {
               {status.type === 'error' && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2.5 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200"
+                  className="space-y-3 rounded-2xl border border-rose-400/35 bg-rose-500/10 p-4 text-sm text-rose-200"
                 >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                  <span>{status.message}</span>
+                  <div className="flex items-start gap-2.5">
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                    <span>{status.message}</span>
+                  </div>
+                  {status.whatsappUrl && (
+                    <div className="pl-6">
+                      <a
+                        href={status.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+                      >
+                        <WhatsAppIcon className="h-4 w-4" />
+                        Send via WhatsApp instead
+                      </a>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -537,44 +541,6 @@ export function ContactSection({ standalone = false }: ContactSectionProps) {
                 >
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{status.message}</span>
-                </div>
-              )}
-
-              {status.type === 'unconfigured' && (
-                <div
-                  role="status"
-                  className="space-y-3 rounded-2xl border border-cyan-400/35 bg-cyan-400/10 p-4 text-sm text-cyan-100"
-                >
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />
-                    <p>
-                      Your enquiry details are validated and ready! Because a
-                      form backend endpoint is not connected yet in{' '}
-                      <code className="rounded bg-black/30 px-1.5 py-0.5 text-xs text-cyan-200">
-                        siteConfig.ts
-                      </code>
-                      , send your pre-filled enquiry directly via WhatsApp or
-                      email below:
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-3 pl-6">
-                    <a
-                      href={status.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
-                    >
-                      <WhatsAppIcon className="h-4 w-4" />
-                      Send via WhatsApp
-                    </a>
-                    <a
-                      href={status.mailtoUrl}
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/8 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/15"
-                    >
-                      <Mail className="h-4 w-4" />
-                      Open in Email App
-                    </a>
-                  </div>
                 </div>
               )}
 

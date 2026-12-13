@@ -102,11 +102,9 @@ export const siteConfig = {
     facebookUrl: 'https://www.facebook.com/profile.php?id=61597240869982',
     facebookHandle: 'Hawkeye Web Solutions',
     /**
-     * Contact form submission endpoint (e.g. Formspree, Web3Forms, or your custom API route).
-     * Leave as an empty string '' when no backend is connected yet; the form will validate
-     * inputs and provide a direct WhatsApp / email handoff instead of faking a submission.
+     * Server-side contact form API route (handled by /api/contact on Vercel via Resend).
      */
-    formEndpoint: '',
+    formEndpoint: '/api/contact',
   },
 
   legal: {
