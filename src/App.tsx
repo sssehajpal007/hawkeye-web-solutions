@@ -8,6 +8,7 @@ import { HeroSection } from '@/components/HeroSection';
 import { CapabilitiesTickerSection } from '@/components/CapabilitiesTickerSection';
 import { WhyWebsiteSection } from '@/components/WhyWebsiteSection';
 import { ProcessSection } from '@/components/ProcessSection';
+import { GrowthTerrainSection } from '@/components/GrowthTerrainSection';
 import { QuotationsSection } from '@/components/QuotationsSection';
 import { SectionTransition } from '@/components/SectionTransition';
 import { ServicesPage } from '@/components/ServicesPage';
@@ -122,6 +123,8 @@ export function App() {
             <WhyWebsiteSection />
             <SectionTransition />
             <ProcessSection />
+            <SectionTransition />
+            <GrowthTerrainSection />
             <SectionTransition />
             <QuotationsSection />
           </>
