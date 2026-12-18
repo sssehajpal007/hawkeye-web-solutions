@@ -124,8 +124,10 @@ export function App() {
             <SectionTransition />
             <ProcessSection />
             <SectionTransition />
-            <GrowthTerrainSection />
-            <SectionTransition />
+            <div className="hidden lg:block">
+              <GrowthTerrainSection />
+              <SectionTransition />
+            </div>
             <QuotationsSection />
           </>
         );
